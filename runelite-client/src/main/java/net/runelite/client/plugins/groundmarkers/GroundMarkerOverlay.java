@@ -77,7 +77,9 @@ public class GroundMarkerOverlay extends Overlay
 		for (final ColorTileMarker point : points)
 		{
 			WorldPoint worldPoint = point.getWorldPoint();
-			if (worldPoint.getPlane() != client.getPlane())
+			// Only draw tiles that are in the current scene and on the current plane. Using isInScene adds
+			// resilience in instances where region templates shift.
+			if (!worldPoint.isInScene(client) || worldPoint.getPlane() != client.getPlane())
 			{
 				continue;
 			}

@@ -238,7 +238,10 @@ public class GroundMarkerPlugin extends Plugin
 	public void onMenuEntryAdded(MenuEntryAdded event)
 	{
 		final boolean hotKeyPressed = client.isKeyPressed(KeyCode.KC_SHIFT);
-		if (hotKeyPressed && event.getOption().equals(WALK_HERE))
+		// Previously this only attached to the "Walk here" option, which is missing on some tiles (e.g., in
+		// certain minigames or updated areas like Hallowed Sepulchre). If a scene tile is selected while the
+		// hotkey is held, add the Mark/Unmark entry regardless of the presence of a Walk here option.
+		if (hotKeyPressed)
 		{
 			final Tile selectedSceneTile = client.getSelectedSceneTile();
 
